@@ -58,3 +58,27 @@ docker run -d \
   -e WPA_PASSPHRASE=changeme123 \
   rugarci/wifi-ap
 ```
+
+## API
+
+When `API_LISTEN` is set (default `0.0.0.0:8099`), a minimal HTTP API accepts `GET` or `POST` requests:
+
+```bash
+# Current status
+curl http://<host>:8099/status
+
+# List configured profiles
+curl http://<host>:8099/profiles
+
+# Enable the active profile (cancels any pending auto-off)
+curl http://<host>:8099/on
+
+# Switch to a specific profile (restarts hostapd)
+curl "http://<host>:8099/on?profile=guests"
+
+# Enable a profile and automatically turn it off after X hours (decimals allowed)
+curl "http://<host>:8099/on?profile=guests&hours=0.5"
+
+# Disable the access point (cancels any pending auto-off)
+curl http://<host>:8099/off
+```
